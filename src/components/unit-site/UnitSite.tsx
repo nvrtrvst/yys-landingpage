@@ -14,6 +14,7 @@ import { UnitPpdbSection } from "./UnitPpdbSection";
 import { currentScheduleRows } from "@/lib/ppdb-config";
 import { readyUnitText } from "@/lib/unit-content-readiness";
 import type { UnitSiteData } from "./unit-site-data";
+import { WorkCards } from "./WorkCards";
 
 function isRealImage(url: string | null | undefined): url is string {
   return !!url && !url.startsWith("/uploads/dummy/");
@@ -50,7 +51,7 @@ function waHref(number: string | null, message: string | null): string | null {
   return `https://wa.me/${phone}?text=${text}`;
 }
 
-export function UnitSite({ unit, news, events, testimonials, galleries, programs, faqs, foundationLogo, ppdb }: UnitSiteData) {
+export function UnitSite({ unit, news, events, testimonials, galleries, programs, faqs, works, foundationLogo, ppdb }: UnitSiteData) {
   const primary = safeUnitColor(unit.primary_color, DEFAULT_UNIT_PRIMARY);
   const secondary = safeUnitColor(unit.secondary_color, DEFAULT_UNIT_SECONDARY);
   const ink = contrastInk(secondary);
@@ -100,6 +101,7 @@ export function UnitSite({ unit, news, events, testimonials, galleries, programs
     { label: "Beranda", href: "#beranda" },
     ...(hasProfile ? [{ label: "Profil", href: "#profil" }] : []),
     ...(programs.length ? [{ label: "Program", href: "#program" }] : []),
+    ...(works.length ? [{ label: "Karya Siswa", href: "#karya" }] : []),
     ...(news.length ? [{ label: "Berita", href: "#berita" }] : []),
     ...(events.length ? [{ label: "Agenda", href: "#agenda" }] : []),
     ...(realGalleries.length ? [{ label: "Galeri", href: "#galeri" }] : []),
@@ -277,6 +279,16 @@ export function UnitSite({ unit, news, events, testimonials, galleries, programs
         </section>
       ) : null}
 
+      {works.length ? (
+        <section id="karya" className="unit-site-section" style={{ background: "#f3f7f2" }}>
+          <div className="unit-site-container">
+            <h2 className="unit-site-h2">Karya Siswa {unit.name}</h2>
+            <WorkCards works={works} unitSlug={unit.slug} />
+            <Link href={unitUrl(unit.slug, "/karya")} style={{ color: primary, fontWeight: 700, display: "inline-flex", minHeight: 44, alignItems: "center", marginTop: 16 }}>Jelajahi semua karya</Link>
+          </div>
+        </section>
+      ) : null}
+
       {realGalleries.length ? (
         <section id="galeri" className="unit-site-section">
           <div className="unit-site-container">
@@ -434,8 +446,8 @@ export function UnitSite({ unit, news, events, testimonials, galleries, programs
               </details>
             ) : null}
             <div className="unit-site-legal" style={{ marginTop: 8 }}>
-              <a href="/privacy">Privacy Policy</a>
-              <a href="/terms">Terms of Service</a>
+              <Link href="/privacy">Privacy Policy</Link>
+              <Link href="/terms">Terms of Service</Link>
               <a href={foundation}>Yayasan Nuurul Muttaqiin</a>
             </div>
           </div>

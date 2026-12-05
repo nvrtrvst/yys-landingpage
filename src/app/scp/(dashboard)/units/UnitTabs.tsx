@@ -8,6 +8,7 @@ const TAB_LABELS: Record<UnitTab, string> = {
   units: "Unit Sekolah",
   programs: "Program Unggulan",
   media: "Media Unit",
+  works: "Karya Siswa",
   ppdb: "Jadwal PPDB",
 };
 

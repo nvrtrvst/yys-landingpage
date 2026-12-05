@@ -31,6 +31,7 @@ export async function UnitListingPage({ unit, title, children }: { unit: UnitSit
     { label: "Berita", href: unitUrl(unit.slug, "/berita") },
     { label: "Agenda", href: unitUrl(unit.slug, "/agenda") },
     { label: "Galeri", href: unitUrl(unit.slug, "/galeri") },
+    { label: "Karya Siswa", href: unitUrl(unit.slug, "/karya") },
   ];
   const rootStyle = {
     "--unit-primary": primary,

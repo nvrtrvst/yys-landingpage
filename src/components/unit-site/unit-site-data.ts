@@ -3,6 +3,7 @@ import { RowDataPacket } from "mysql2";
 import { isKnownUnitSlug, UNIT_FALLBACK } from "@/lib/unit-sites";
 import { parsePpdbConfig, type PpdbConfig } from "@/lib/ppdb-config";
 import { isPlaceholderContent, isPlaceholderGalleryTitle, isReadyNews, readyUnitText } from "@/lib/unit-content-readiness";
+import type { StudentWork } from "@/lib/student-works";
 
 export interface UnitSiteUnit extends RowDataPacket {
   id: number;
@@ -106,6 +107,7 @@ export interface UnitSiteData {
   galleries: UnitSiteGallery[];
   programs: UnitSiteProgram[];
   faqs: UnitSiteFaq[];
+  works: StudentWork[];
   foundationLogo: string | null;
   ppdb: PpdbConfig | null;
 }
@@ -196,7 +198,7 @@ export async function getUnitSiteData(slug: string): Promise<UnitSiteData | null
   const foundationLogo = settings.site_logo || null;
   const ppdb = parsePpdbConfig(unit.ppdb_config);
   if (!unit.id) {
-    return { unit, news: [], events: [], testimonials: [], galleries: [], programs: [], faqs: [], foundationLogo, ppdb };
+    return { unit, news: [], events: [], testimonials: [], galleries: [], programs: [], faqs: [], works: [], foundationLogo, ppdb };
   }
 
   // One failing feed must not blank the others.
@@ -236,6 +238,11 @@ export async function getUnitSiteData(slug: string): Promise<UnitSiteData | null
        ORDER BY order_index ASC, id DESC LIMIT 12`,
       [unit.id]
     ),
+    pool.execute<StudentWork[]>(
+      `SELECT id, unit_id, title, description, category, author_name, class_name, file_url, media_type, cover_url, published_at
+       FROM student_works WHERE unit_id = ? AND status = 'published' ORDER BY published_at DESC, id DESC LIMIT 3`,
+      [unit.id]
+    ),
   ]);
 
   const fulfilled = <T>(index: number): T[] => results[index].status === "fulfilled" ? (results[index] as PromiseFulfilledResult<[T[], unknown]>).value[0] : [];
@@ -257,6 +264,7 @@ export async function getUnitSiteData(slug: string): Promise<UnitSiteData | null
     faqs: fulfilled<UnitSiteFaq>(5).filter((item) =>
       !!readyUnitText(item.question) && !!readyUnitText(item.answer)
     ),
+    works: fulfilled<StudentWork>(6),
     foundationLogo,
     ppdb,
   };
