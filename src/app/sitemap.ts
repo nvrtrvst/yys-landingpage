@@ -34,11 +34,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push({ url: `${base}/${slug}/berita`, lastModified: now, changeFrequency: "daily", priority: 0.6 });
     entries.push({ url: `${base}/${slug}/agenda`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
     entries.push({ url: `${base}/${slug}/galeri`, lastModified: now, changeFrequency: "monthly", priority: 0.5 });
+    entries.push({ url: `${base}/${slug}/karya`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
   }
 
-  const [units, news] = await Promise.all([
-    safeQuery("SELECT slug FROM units WHERE status = 'active'"),
+  const [units, news, works] = await Promise.all([
+    safeQuery("SELECT id, slug FROM units WHERE status = 'active'"),
     safeQuery("SELECT slug, unit_id, published_at FROM news WHERE status = 'published' ORDER BY published_at DESC LIMIT 500"),
+    safeQuery("SELECT id, unit_id, published_at FROM student_works WHERE status = 'published' ORDER BY published_at DESC LIMIT 500"),
   ]);
 
   const unitSlugs = new Map<number, string>();
@@ -51,6 +53,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const url = `${base}${newsPath(unitSlug, slug)}`;
     const lastModified = row.published_at ? new Date(String(row.published_at)) : now;
     entries.push({ url, lastModified, changeFrequency: "monthly", priority: 0.6 });
+  }
+
+  for (const row of works) {
+    const unitSlug = unitSlugs.get(Number(row.unit_id));
+    if (!unitSlug || !UNIT_SLUGS.includes(unitSlug as typeof UNIT_SLUGS[number])) continue;
+    entries.push({ url: `${base}/${unitSlug}/karya/${row.id}`, lastModified: row.published_at ? new Date(String(row.published_at)) : now, changeFrequency: "monthly", priority: 0.5 });
   }
 
   return entries;

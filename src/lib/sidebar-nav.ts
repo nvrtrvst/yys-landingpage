@@ -64,6 +64,7 @@ export const navSections: NavSection[] = [
       { name: "Identitas & Tampilan", group: "Website Unit Sekolah", href: "/scp/units", icon: Users, roles: ["superadmin", "admin", "admin_unit"], module: "units" },
       { name: "Program Unggulan", group: "Website Unit Sekolah", href: "/scp/units?tab=programs", icon: FileText, roles: ["superadmin", "admin", "admin_unit"], module: "units" },
       { name: "Foto & Video", group: "Website Unit Sekolah", href: "/scp/units?tab=media", icon: ImageIcon, roles: ["superadmin", "admin", "admin_unit"], module: "units" },
+      { name: "Karya Siswa", group: "Website Unit Sekolah", href: "/scp/units?tab=works", icon: FolderOpen, roles: ["superadmin", "admin", "admin_unit"], module: "units" },
       { name: "Jadwal PPDB", group: "Website Unit Sekolah", href: "/scp/units?tab=ppdb", icon: Calendar, roles: ["superadmin", "admin", "admin_unit"], module: "units" },
     ],
   },

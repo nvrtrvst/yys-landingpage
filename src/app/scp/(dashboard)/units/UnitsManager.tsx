@@ -5,6 +5,7 @@ import { UnitsTab } from "./UnitsTab";
 import { ProgramsTab } from "./ProgramsTab";
 import { UnitMediaTab } from "./UnitMediaTab";
 import { UnitPpdbTab } from "./UnitPpdbTab";
+import { UnitWorksTab } from "./UnitWorksTab";
 import { UnitTabs } from "./UnitTabs";
 import { parseUnitTab, type UnitTab } from "@/lib/unit-navigation";
 
@@ -90,6 +91,7 @@ function UnitsManagerContent({ userRole }: { userRole?: string }) {
             {activeTab === 'units' && <UnitsTab units={units} refresh={fetchData} userRole={userRole} />}
             {activeTab === 'programs' && <ProgramsTab programs={programs} units={units} refresh={fetchData} />}
             {activeTab === 'media' && <UnitMediaTab units={units} refresh={fetchData} userRole={userRole} />}
+            {activeTab === 'works' && <UnitWorksTab units={units} userRole={userRole} />}
             {activeTab === 'ppdb' && <UnitPpdbTab units={units} refresh={fetchData} userRole={userRole} />}
           </div>
         )}

@@ -90,8 +90,8 @@ export async function UnitNewsDetail({ unit, news }: UnitNewsDetailData) {
             {unit.contact_email ? <div>{unit.contact_email}</div> : null}
           </div>
           <div className="unit-site-legal">
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Service</Link>
             <a href={foundationUrl()}>Yayasan Nuurul Muttaqiin</a>
           </div>
         </div>

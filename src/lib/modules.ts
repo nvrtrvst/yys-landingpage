@@ -105,6 +105,7 @@ const API_MODULES: Array<{ prefix: string; module: ModuleKey }> = [
   { prefix: "/api/admin/testimonials", module: "testimonials" },
   { prefix: "/api/admin/faqs", module: "testimonials" },
   { prefix: "/api/admin/units", module: "units" },
+  { prefix: "/api/admin/student-works", module: "units" },
   { prefix: "/api/admin/programs", module: "units" },
   { prefix: "/api/admin/settings", module: "ppdb_settings" },
 ];
