@@ -60,9 +60,9 @@ export async function UnitNewsDetail({ unit, news }: UnitNewsDetailData) {
     <div className={`unit-site ${unitSiteFontClass}`} style={rootStyle}>
       <header className="unit-site-header">
         <div className="unit-site-header-inner">
-          <Link href={backHref} style={{ color: onPrimary, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <img src={logo} alt="" style={{ height: 36, width: "auto", maxWidth: 120, objectFit: "contain" }} />
-            {unit.name}
+          <Link href={backHref} className="unit-site-brand" style={{ color: onPrimary, fontWeight: 700 }}>
+            <img src={logo} alt="" className="unit-site-logo" />
+            <span className="unit-site-brand-name">{unit.name}</span>
           </Link>
           <nav className="unit-site-nav">
             {navItems.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
