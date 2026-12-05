@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Deploy builds into a staging directory so the running app keeps its assets.
+  distDir: process.env.NEXT_BUILD_DIR || ".next",
   async redirects() {
     return [
       { source: "/unit/:slug", destination: "/:slug", permanent: true },
