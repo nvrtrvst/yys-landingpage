@@ -163,10 +163,10 @@ export function UnitSite({ unit, news, events, testimonials, galleries, programs
       />
       <header className="unit-site-header">
         <div className="unit-site-header-inner">
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <img src={logo} alt="" style={{ height: 42, width: "auto", maxWidth: 140, objectFit: "contain" }} />
-            <div>
-              <div style={{ fontFamily: "var(--font-baloo), sans-serif", fontWeight: 700, fontSize: 18, lineHeight: 1.1 }}>{unit.name}</div>
+          <div className="unit-site-brand">
+            <img src={logo} alt="" className="unit-site-logo" />
+            <div className="unit-site-brand-copy">
+              <div className="unit-site-brand-name" style={{ fontFamily: "var(--font-baloo), sans-serif", fontWeight: 700, lineHeight: 1.1 }}>{unit.name}</div>
               <div style={{ fontSize: 12, opacity: 0.85 }}>Yayasan Nuurul Muttaqiin</div>
             </div>
           </div>

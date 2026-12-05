@@ -41,7 +41,11 @@ jobs:
             git fetch origin
             git reset --hard origin/main
             npm ci
-            npm run build
+            NEXT_BUILD_DIR=.next-staging npm run build
+            test -f .next-staging/BUILD_ID
+            mkdir -p .next/static
+            cp -a .next-staging/static/. .next/static/
+            cp -a .next-staging/. .next/
             command -v pm2 >/dev/null || npm install --global pm2
             pm2 reload ecosystem.config.js --update-env || pm2 start ecosystem.config.js --update-env
             pm2 save

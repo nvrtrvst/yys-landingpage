@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     ".next/**",
+    ".next-staging/**",
     "out/**",
     "build/**",
     "coverage/**",
